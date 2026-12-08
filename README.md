@@ -179,3 +179,28 @@ Please, make sure all steps are using **the same** python version and that you h
 ## License
 
 [License](LICENSE.txt)
+
+## Project Submission
+
+### Project Links
+
+- [GitHub Repository](https://github.com/Mjlandry1/Project-Build-an-ML-Pipeline-Starter)
+- [Weights & Biases Project](https://wandb.ai/marcuslandry-e8-western-governors-university/nyc_airbnb)
+
+### Selected Model
+
+- Algorithm: Random Forest Regressor
+- Number of estimators: 100
+- Maximum depth: 15
+- Maximum TF-IDF features: 10
+- Production artifact: random_forest_export:v5
+
+### Model Performance
+
+| Metric | Validation | Independent Test |
+|---|---:|---:|
+| MAE | 33.9354 | 33.2367 |
+| R-squared | 0.5598 | 0.5777 |
+
+The independent test results indicate comparable performance
+on unseen data, with no obvious evidence of severe overfitting.

@@ -87,3 +87,26 @@ def test_similar_neigh_distrib(data: pd.DataFrame, ref_data: pd.DataFrame, kl_th
 ########################################################
 # Implement here test_row_count and test_price_range   #
 ########################################################
+def test_row_count(data: pd.DataFrame) -> None:
+    """Verify that the dataset contains sufficient observations.
+
+    Args:
+        data: Input DataFrame to test.
+    """
+    assert len(data) >= 15000, "Insufficient data for training"
+
+
+def test_price_range(
+    data: pd.DataFrame,
+    min_price: float,
+    max_price: float
+) -> None:
+    """Verify that all rental prices fall within configured boundaries.
+
+    Args:
+        data: Input DataFrame to test.
+        min_price: Minimum acceptable rental price.
+        max_price: Maximum acceptable rental price.
+    """
+    assert data["price"].between(min_price, max_price).all(), \
+        "Rental prices outside acceptable boundaries"

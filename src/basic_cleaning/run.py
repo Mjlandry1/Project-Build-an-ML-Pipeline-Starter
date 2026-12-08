@@ -53,51 +53,59 @@ def go(args):
 # TODO: In the code below, fill in a description for each argument. The description should be a string.
 if __name__ == "__main__":
 
-    parser = argparse.ArgumentParser(description="A very basic data cleaning")
-  
-    parser.add_argument(
-        "--input_artifact", 
-        type = ## INSERT TYPE HERE: str, float or int,
-        help = ## INSERT DESCRIPTION HERE,
-        required = True
+    parser = argparse.ArgumentParser(
+        description="A very basic data cleaning"
     )
 
+    # Identify the raw dataset in W&B
     parser.add_argument(
-        "--output_artifact", 
-        type = ## INSERT TYPE HERE: str, float or int,
-        help = ## INSERT DESCRIPTION HERE,
-        required = True
+        "--input_artifact",
+        type=str,
+        help="Raw dataset artifact to be cleaned",
+        required=True
     )
 
+    # Name the resulting cleaned dataset
     parser.add_argument(
-        "--output_type", 
-        type = ## INSERT TYPE HERE: str, float or int,
-        help = ## INSERT DESCRIPTION HERE,
-        required = True
+        "--output_artifact",
+        type=str,
+        help="Name of the cleaned output artifact",
+        required=True
     )
 
+    # Classify the artifact in W&B
     parser.add_argument(
-        "--output_description", 
-        type = ## INSERT TYPE HERE: str, float or int,
-        help = ## INSERT DESCRIPTION HERE,
-        required = True
+        "--output_type",
+        type=str,
+        help="Type of the output dataset",
+        required=True
     )
 
+    # Document the artifact's purpose
     parser.add_argument(
-        "--min_price", 
-        type = ## INSERT TYPE HERE: str, float or int,
-        help = ## INSERT DESCRIPTION HERE,
-        required = True
+        "--output_description",
+        type=str,
+        help="Description of the cleaned dataset",
+        required=True
     )
 
+    # Define the lower price boundary
+    parser.add_argument(
+        "--min_price",
+        type=float,
+        help="Minimum acceptable nightly rental price",
+        required=True
+    )
+
+    # Define the upper price boundary
     parser.add_argument(
         "--max_price",
-        type = ## INSERT TYPE HERE: str, float or int,
-        help = ## INSERT DESCRIPTION HERE,
-        required = True
+        type=float,
+        help="Maximum acceptable nightly rental price",
+        required=True
     )
 
-
+    # Collect arguments and execute cleaning
     args = parser.parse_args()
 
     go(args)
